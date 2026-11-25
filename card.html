@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>종목 카드 — Rema 미니 앱</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<!-- 종목 카드 미니 앱(11-25 대표 결재) — 보기 전용. 숫자는 봇이 만든 링크의 '#' 뒤에만 있고 서버로 가지 않는다(card_app.py).
+     종합 점수 없음: 칸마다 근거 등급(결재된 규칙 · 기록 중 · 참고)을 붙인다. -->
+<div class="app">
+  <header class="head">
+    <div class="row">
+      <span class="mono dim">REMA QUANT TRADE · 종목 카드</span>
+      <span class="mono dim" id="asof">—</span>
+    </div>
+    <div class="row base">
+      <div class="kc-name"><h1 id="title">종목 카드</h1><span class="mono dim" id="tk">—</span></div>
+      <div class="kc-px"><span class="big mono" id="px">—</span><span class="mono dim" id="psub"></span></div>
+    </div>
+    <p class="sub" id="outside" hidden>텔레그램 밖에서 열린 화면입니다 — 숫자를 검증할 수 없습니다. 봇이 보낸 [📱] 버튼으로만 여세요</p>
+    <p class="sub" id="stale" hidden>이 화면은 오래됐습니다 — 텔레그램에서 /card 를 다시 눌러 주세요</p>
+    <div class="chip kc-sig" id="sig" hidden><b id="sig-t"></b><span id="rule"></span></div>
+  </header>
+
+  <nav class="kc-jump" aria-label="칸으로 이동">
+    <a href="#s-buy">매수점</a><a href="#s-mac">매크로</a><a href="#s-qnt">지표</a><a href="#s-fin">재무</a><a href="#s-etc">그 외</a>
+  </nav>
+
+  <main id="main">
+    <section>
+      <div class="card" id="s-buy">
+        <div class="row"><h2>① 차트로 본 매수점</h2><span class="kc-tag rec">참고 · 성적 기록 중</span></div>
+        <div class="kc-chart" id="chart" role="img" aria-label="6개월 일봉 가격과 매수점 가격대"></div>
+        <div class="kc-legend small" id="legend"></div>
+        <div id="buy"></div>
+        <p class="note kc-stat" id="bst"></p>
+      </div>
+      <div class="card" id="s-mac">
+        <div class="row"><h2>② 매크로</h2><span class="kc-tag">참고</span></div>
+        <div class="kc-rows" id="mac"></div>
+        <p class="note warn">매크로로 장투 매수를 미루는 장치는 시험에서 효과가 없었음 — 사는 때는 규칙대로</p>
+      </div>
+      <div class="card" id="s-qnt">
+        <div class="row"><h2>③ 차트·퀀트 지표</h2><span class="kc-tag">참고</span></div>
+        <div class="kc-rows" id="qnt"></div>
+        <p class="note warn">차트 신호로 사고팔기는 국내·미국 10년 시험에서 지수 보유를 못 이김 — 위치 확인용</p>
+      </div>
+      <div class="card" id="s-fin">
+        <div class="row"><h2>④ 재무제표</h2><span class="kc-tag">참고</span></div>
+        <div class="kc-rows" id="fin"></div>
+        <p class="note">국내 자료에서 재무가 튼튼한 종목만 고르면 크게 망가지는 경우(−80%)가 20%에서 1%로 줄었음. 수익을 올려 준다는 근거는 아님</p>
+      </div>
+      <div class="card" id="s-etc">
+        <div class="row"><h2>⑤ 그 외</h2><span class="kc-tag rec">일부 기록 중</span></div>
+        <div class="kc-rows" id="etc"></div>
+        <p class="note">국내·미국 둘 다 보이는 것만 · 대표·등기임원 장내 매수는 성적 기록 중(유망, 아직 규칙 아님)</p>
+      </div>
+      <p class="note kc-foot">근거 등급 · <b class="ok">결재된 규칙</b> 행동을 바꿈 · <b class="gold">기록 중</b> 성적을 쌓는 중, 아직 행동 안 바꿈 · 참고 효과 검증 전이거나 없음. 종합 점수 없음 · 매수·매도 권유가 아닙니다</p>
+    </section>
+    <section id="view-empty" hidden>
+      <div class="card"><h2>표시할 자료가 없습니다</h2><p class="note">텔레그램 봇에서 /card 종목 을 보내고, 카드 아래 [📱 한눈에 보기] 버튼으로 여세요.</p></div>
+    </section>
+  </main>
+
+  <div class="kc-bar" id="bar" hidden>
+    <a class="kc-btn gold-btn" id="go-chart" href="#">📈 차트 크게 (봇에서)</a>
+  </div>
+</div>
+<script src="tg.js"></script>
+<script src="card.js"></script>
+</body>
+</html>

@@ -120,3 +120,40 @@ html.dark .col .b{background:#4F79B5}html.dark .sw.e{background:#C8D2E1}
 html.dark .lwc-legend{color:#0B1F3A}
 html.dark .track .tgt,html.dark .gauge .mark{background:#E3C27A}
 html.dark .layers button[aria-pressed="true"]{background:#17345E;color:#FFFFFF;border-color:#C9A55A}html.dark .layers button{color:#AEBBD0}html.dark .credit a{color:#AEBBD0}
+/* 종목 카드 미니 앱 card.html (11-25 결재) — 칸마다 근거 등급 꼬리표, 매수점 칸은 왼쪽 색 띠(DESIGN.md 차트 색) */
+.kc-name{display:flex;flex-direction:column;gap:2px;min-width:0}
+.kc-px{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:none}
+.kc-sig{flex-direction:column;align-items:flex-start;gap:2px;font-size:13px;color:#FFFFFF}
+.kc-sig span{color:#C8D2E1}
+.kc-jump{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:8px 16px;background:#FFFFFF;border-bottom:1px solid #D9DEE5}
+.kc-jump a{flex:none;font-size:13px;color:#0B1F3A;text-decoration:none;border:1px solid #D9DEE5;border-radius:999px;padding:6px 12px;min-height:32px}
+.kc-tag{flex:none;font-size:11px;font-weight:600;color:#4B5563;border:1px solid #D9DEE5;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.kc-tag.rec{color:#7A5A12;border-color:#C9A55A}
+.kc-chart{color:#0B1F3A}
+.kc-chart svg{display:block;width:100%;height:180px}
+.kc-legend{display:flex;flex-wrap:wrap;gap:10px}
+.kc-legend span{display:inline-flex;align-items:center;gap:5px}
+.kc-sw{display:inline-block;width:14px;height:3px;border-radius:2px}
+.kc-sw.k-z{height:8px;background:#0F6E5A;opacity:.35}.kc-sw.k-d,.kc-sw.k-t{background:#2962FF}.kc-sw.k-f{background:#6B7280}
+.kc-sw.k-x{background:#C0392B}.kc-sw.k-b{background:#7A5A12}
+.kc-b{border-left:3px solid #2962FF;padding:2px 0 2px 10px;display:flex;flex-direction:column;gap:2px}
+.kc-b.k-z{border-left-color:#0F6E5A}.kc-b.k-f{border-left-color:#9AA5B4}.kc-b.k-x{border-left-color:#C0392B;background:#FBEDEA;border-radius:0 6px 6px 0;padding:6px 10px}
+.kc-bt{font-size:14px;color:#0B1F3A}.kc-b.k-z .kc-bt{color:#0F6E5A}.kc-b.k-x .kc-bt,.kc-b.k-x .kc-bv{color:#C0392B}
+.kc-bv{font-size:14px;font-weight:600;color:#0B1F3A;text-align:right}
+.kc-bs{font-size:12px;color:#374151}.kc-bw{font-size:12px;color:#6B7280}
+.kc-stat{background:#F7F8FA;border-radius:6px;padding:8px 10px}
+.kc-rows{display:flex;flex-direction:column}
+.kc-r{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid #E5E9EE;font-size:13px}
+.kc-r:first-child{border-top:0}
+.kc-r .k{color:#4B5563}.kc-r .v{color:#0B1F3A;font-weight:600;text-align:right}
+.kc-r .v.up{color:#0F6E5A}.kc-r .v.dn{color:#C0392B}.kc-r .v.mu{color:#6B7280;font-weight:400}
+.kc-foot{padding:0 2px 8px}
+.kc-bar{position:sticky;bottom:0;background:#FFFFFF;border-top:1px solid #D9DEE5;padding:10px 16px;display:flex;gap:8px}
+.kc-btn{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:6px;font-size:14px;font-weight:600;text-decoration:none}
+.gold-btn{background:#C9A55A;color:#0B1F3A}
+html.dark .kc-jump,html.dark .kc-bar{background:#111A2B;border-color:#24406A}
+html.dark .kc-jump a,html.dark .kc-tag{color:#AEBBD0;border-color:#24406A}html.dark .kc-tag.rec{color:#E3C27A;border-color:#7A5A12}
+html.dark .kc-chart{color:#E6ECF5}html.dark .kc-r{border-top-color:#24406A}
+html.dark .kc-r .k,html.dark .kc-bs{color:#AEBBD0}html.dark .kc-r .v,html.dark .kc-bt,html.dark .kc-bv{color:#F1F5FB}
+html.dark .kc-r .v.up,html.dark .kc-b.k-z .kc-bt{color:#4FD1B5}html.dark .kc-r .v.dn,html.dark .kc-b.k-x .kc-bt,html.dark .kc-b.k-x .kc-bv{color:#FF8A94}
+html.dark .kc-r .v.mu,html.dark .kc-bw{color:#9CA3AF}html.dark .kc-b.k-x{background:#2A1620}html.dark .kc-stat{background:#17223A}
