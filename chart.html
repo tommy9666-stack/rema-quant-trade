@@ -11,6 +11,7 @@
 </head>
 <body>
 <!-- 보기 전용(11-19). 숫자는 봇이 만든 링크의 '#' 뒤에만 있고 서버로 가지 않는다(chart_app.py).
+     11-29: 지표 고르기(볼린저·MACD — 링크의 종가로 이 기기에서 계산)·내 선 그리기(추세선·수평선·피보나치 — 이 기기 저장소에만)
      차트 라이브러리는 같은 사이트의 vendor/ 파일(TradingView Lightweight Charts 5.3.0, Apache-2.0) — 바깥 연결 없음 -->
 <div class="app">
   <header class="head">
@@ -33,8 +34,20 @@
           <button type="button" data-l="fib" aria-pressed="false"><i class="sw fib"></i>Fibonacci</button>
           <button type="button" data-l="ma" aria-pressed="true"><i class="sw ma"></i><span id="ma-label">이동평균</span></button>
         </div>
+        <div class="layers" id="inds" role="group" aria-label="지표">
+          <button type="button" data-i="bb" aria-pressed="false"><i class="sw bb"></i>볼린저 20·2</button>
+          <button type="button" data-i="macd" aria-pressed="false"><i class="sw macd"></i>MACD 12·26·9</button>
+        </div>
         <div class="lwc" id="chart"><div class="lwc-legend mono" id="legend"></div></div>
-        <p class="note">아래 칸 = RSI 14(30·70 점선)</p>
+        <p class="note" id="panes">아래 칸 = RSI 14(30·70 점선)</p>
+        <div class="layers draw" id="draw" role="group" aria-label="내 선 그리기">
+          <button type="button" data-d="trend" aria-pressed="false"><i class="sw mine"></i>추세선</button>
+          <button type="button" data-d="hline" aria-pressed="false"><i class="sw mine"></i>수평선</button>
+          <button type="button" data-d="fib" aria-pressed="false"><i class="sw mine dot"></i>피보나치</button>
+          <button type="button" data-d="undo">되돌리기</button>
+          <button type="button" data-d="clear">모두 지우기</button>
+        </div>
+        <p class="note" id="draw-hint">내 선 그리기: 도구를 고르고 차트를 누르세요 · 그린 선은 이 기기에만 저장됩니다</p>
       </div>
       <div class="card">
         <h2>우리 분석 <span class="small" id="verdict"></span></h2>
