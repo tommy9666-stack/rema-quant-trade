@@ -8,6 +8,8 @@
   var $ = function (id) { return document.getElementById(id); };
   var MAX_BARS = 300, MAX_STR = 80;
   var TF = { '1d': '일봉', '4h': '4시간봉' };
+  // 분석 선 색(DESIGN.md 차트 토큰 — 손절 = chart-stop = cs.DOWN, 무효 기준(전환) = cs.MUTED 회색, 11-29)
+  var COLOR = { stop: '#F23645', invalid: '#787B86', entry: '#0F6E5A', target: '#2962FF', down: '#E65100', fib: '#9CA3AF' };
 
   function str(v, n) { return typeof v === 'string' ? v.slice(0, n || MAX_STR) : ''; }
   function num(v) { return typeof v === 'number' && isFinite(v) ? v : null; }
@@ -198,17 +200,21 @@
     }
     var z = Array.isArray(lv.z) ? lv.z.map(num) : [];
     if (z.length === 2 && z[0] !== null && z[1] !== null) {
-      add('buy', z[1] / D.s, '#0F6E5A', '진입', LW.LineStyle.Solid, 2);
-      add('buy', z[0] / D.s, '#0F6E5A', '', LW.LineStyle.Solid, 2);
+      add('buy', z[1] / D.s, COLOR.entry, '진입', LW.LineStyle.Solid, 2);
+      add('buy', z[0] / D.s, COLOR.entry, '', LW.LineStyle.Solid, 2);
     }
-    add('buy', px('st'), '#D32F2F', '손절', LW.LineStyle.Solid, 1);
-    add('buy', px('t1'), '#2962FF', '목표1', LW.LineStyle.Dashed);
-    add('buy', px('t2'), '#2962FF', '목표2', LW.LineStyle.Dashed);
-    if (!(z.length === 2)) add('down', px('tr'), '#E65100', '하락 기준', LW.LineStyle.Dotted);
-    add('down', px('d1'), '#E65100', '하락1', LW.LineStyle.Dashed, 2);
-    add('down', px('d2'), '#E65100', '하락2', LW.LineStyle.Dashed, 2);
+    // 11-29 투자위원회: 🪜장투(p.lg)는 손절 선을 그리지 않고 하락 전환 기준만 회색 점선 '무효 기준(전환)'
+    var longTerm = p.lg === 1;
+    if (longTerm) add('buy', px('tr'), COLOR.invalid, '무효 기준(전환)', LW.LineStyle.Dotted, 1);
+    else add('buy', px('st'), COLOR.stop, '손절', LW.LineStyle.Solid, 1);
+    add('buy', px('t1'), COLOR.target, '목표1', LW.LineStyle.Dashed);
+    add('buy', px('t2'), COLOR.target, '목표2', LW.LineStyle.Dashed);
+    if (!longTerm && !(z.length === 2)) add('down', px('tr'), COLOR.down, '하락 기준', LW.LineStyle.Dotted);
+    add('down', px('d1'), COLOR.down, '하락1', LW.LineStyle.Dashed, 2);
+    add('down', px('d2'), COLOR.down, '하락2', LW.LineStyle.Dashed, 2);
+    if ($('long-note')) $('long-note').hidden = !longTerm;
     (Array.isArray(p.fib) ? p.fib.slice(0, 6) : []).forEach(function (x) {
-      if (Array.isArray(x) && num(x[1]) !== null) add('fib', x[1] / D.s, '#9CA3AF', 'Fib ' + str(String(x[0]), 6), LW.LineStyle.Dotted);
+      if (Array.isArray(x) && num(x[1]) !== null) add('fib', x[1] / D.s, COLOR.fib, 'Fib ' + str(String(x[0]), 6), LW.LineStyle.Dotted);
     });
     var drawn = { buy: [], down: [], fib: [] };
     function show(g, on) {
@@ -419,9 +425,10 @@
     var pcs = function (v) { var n = pc(v); return (n >= 0 ? '+' : '') + n.toFixed(1) + '%'; };
     var B = ['buy', '매수'], X = ['down', '하락'];
     if (z.length === 2 && z[0] !== null) row(B, '진입 구간', f(z[0] / D.s) + '~' + f(z[1] / D.s), '참고 타점 — 신호 아님');
-    if (px('st') !== null) row(B, '손절', f(px('st')) + ' (' + pcs(px('st')) + ')', '구간 아래끝 − 일봉 ATR 0.5배');
+    if (!longTerm && px('st') !== null) row(B, '손절', f(px('st')) + ' (' + pcs(px('st')) + ')', '구간 아래끝 − 일봉 ATR 0.5배');
+    if (longTerm && px('tr') !== null) row(B, '무효 기준(전환)', f(px('tr')) + ' (' + pcs(px('tr')) + ')', '4시간봉 종가가 이 아래로 마감하면 · 장투는 손절하지 않음(분할로 위험을 나눔)');
     if (px('t1') !== null) row(B, '1·2차 목표', f(px('t1')) + (px('t2') !== null ? ' · ' + f(px('t2')) : ''), [str(why.t1, 28), str(why.t2, 28)].filter(Boolean).join(' · '));
-    if (px('tr') !== null) row(X, '하락 전환 기준', f(px('tr')) + ' (' + pcs(px('tr')) + ')', '4시간봉 종가가 이 아래로 마감하면 · ' + str(why.tr, 28));
+    if (!longTerm && px('tr') !== null) row(X, '하락 전환 기준', f(px('tr')) + ' (' + pcs(px('tr')) + ')', '4시간봉 종가가 이 아래로 마감하면 · ' + str(why.tr, 28));
     if (px('d1') !== null) row(X, '1·2차 하락 목표', f(px('d1')) + ' (' + pcs(px('d1')) + ')' + (px('d2') !== null ? ' · ' + f(px('d2')) + ' (' + pcs(px('d2')) + ')' : ''),
       [str(why.d1, 28), str(why.d2, 28)].filter(Boolean).join(' · '));
     if (num(p.mv) !== null) row(X, '보통 흔들림(10거래일)', '±' + num(p.mv).toFixed(1) + '%',
