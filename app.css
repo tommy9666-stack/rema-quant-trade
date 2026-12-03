@@ -173,10 +173,15 @@ html.dark .kc-r .v.mu,html.dark .kc-bw{color:#9CA3AF}html.dark .kc-b.k-x{backgro
 .jcount{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-top:1px solid #E5E9EE;font-size:13px}
 .jcount .jl{display:inline-flex;align-items:center;gap:8px;color:#374151}
 .jdot{width:10px;height:10px;border-radius:2px;display:inline-block}
-.jt{background:#0F8A74}.js{background:#C0392B}.jx{background:#7A8597}.jf{background:#D9A441}.jn{background:#C8CFD9}.jo{background:#2962FF}
+.jt{background:#0F8A74}.jp{background:#7BC4B2}.js{background:#C0392B}.jx{background:#7A8597}.jf{background:#D9A441}.jn{background:#C8CFD9}.jo{background:#2962FF}
 .jtag{font-size:11px;font-weight:700;border-radius:4px;padding:2px 6px;flex:none;color:#fff}
 .jtag.jn{color:#374151}.jtag.jf{color:#3A2A05}
 .jrow .jt-at{font-size:11px;color:#4B5563;flex:none;width:76px}
 .jrow .jr{font-size:12px;font-weight:600;color:#0B1F3A;flex:none;min-width:48px;text-align:right}
 html.dark .jb-hero div{background:#17233A}html.dark .jb-hero b,html.dark .jrow .jr{color:#FFFFFF}
 html.dark .jcount{border-top-color:#24406A}
+.jtags{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex:none}
+.jtag2{font-size:10px;font-weight:600;color:#0F6E5A;border:1px solid #7BC4B2;border-radius:4px;padding:0 5px}
+.jtag.jp{color:#0B3A30}
+.jcount.sub{padding-left:14px;font-size:12px}
+html.dark .jtag2{color:#8FD3BF;border-color:#2F6E62}

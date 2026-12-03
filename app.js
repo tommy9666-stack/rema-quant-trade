@@ -169,59 +169,80 @@
     });
   }
 
-  // ── 참고 타점 판정 보드 (12-03, 치아투식) ──
-  var JB = { T: ['익절(1차 목표)', 'jt'], S: ['손절', 'js'], X: ['10일 만료', 'jx'], F: ['진입 전 목표(취소)', 'jf'],
-             N: ['진입 없음', 'jn'], O: ['진행 중', 'jo'] };
-  var JB_ORDER = ['T', 'S', 'X', 'F', 'N', 'O'];
+  // ── 참고 타점 판정 보드 (12-03, 치아투식 — 롱·숏(코인), 전량·분할 판정) ──
+  var JB = { T: ['익절(1차 목표)', 'jt'], P: ['부분익절(분할)', 'jp'], S: ['손절', 'js'], X: ['10일 만료', 'jx'],
+             F: ['진입 전 목표(취소)', 'jf'], N: ['진입 없음', 'jn'], O: ['진행 중', 'jo'] };
+  var JB_ORDER = ['T', 'P', 'S', 'X', 'F', 'N', 'O'];
+  var SPN = { T: '분할 익절', P: '부분익절', S: '분할 손절', X: '분할 만료' };
   var MK = { CRYPTO: '코인', KR: '국내', US: '미국' };
   function pc100(v) { var n = num(v); return n === null ? '—' : signed(n / 100, 2); }
   function renderJudge(b) {
-    if (!b || typeof b !== 'object' || !b.c) return;
+    if (!b || typeof b !== 'object' || !b.c || !b.s) return;
+    var dirs = ['L', 'S'].filter(function (d) { return b.c[d] && b.s[d]; });
+    if (!dirs.length) return;
     $('jb-card').hidden = false;
-    var s = b.s || {}, c = b.c;
-    $('jb-n').textContent = '판정 ' + (num(s.n) || 0) + ' / ' + (num(s.gate) || 50) + '건';
-    $('jb-ret').textContent = pc100(s.ret);
-    $('jb-base').textContent = pc100(s.base);
-    if (num(s.now) !== null) { $('jb-now-box').hidden = false; $('jb-now').textContent = pc100(s.now); $('jb-now-box').title = '같은 코인 판정만: 기다림 ' + pc100(s.wait); }
-    var total = JB_ORDER.reduce(function (a, k) { return a + (num(c[k]) || 0); }, 0) || 1;
-    var bar = $('jb-bar'), aria = [];
-    JB_ORDER.forEach(function (k) {
-      var v = num(c[k]) || 0;
-      if (v) { var seg = el('span', 'jseg ' + JB[k][1]); seg.style.width = (v / total * 100).toFixed(1) + '%'; bar.appendChild(seg); }
-      aria.push(JB[k][0] + ' ' + v + '건');
-      var row = el('div', 'jcount');
-      var lab = el('span', 'jl'); lab.appendChild(el('i', 'jdot ' + JB[k][1])); lab.appendChild(document.createTextNode(JB[k][0]));
-      row.appendChild(lab); row.appendChild(el('span', 'mono strong', String(v)));
-      $('jb-counts').appendChild(row);
-    });
-    bar.setAttribute('aria-label', '판정별 건수: ' + aria.join(', '));
-    var rows = list(b.r, 20);
-    function draw(m) {
+    if (dirs.indexOf('S') < 0) $('jb-dir').hidden = true;
+    var rows = list(b.r, 20), cur = { d: dirs[0], m: 'all' };
+    function head() {
+      var s = b.s[cur.d] || {}, c = b.c[cur.d] || {}, shortSide = cur.d === 'S';
+      $('jb-n').textContent = (shortSide ? '숏 ' : '롱 ') + '판정 ' + (num(s.n) || 0) + ' / ' + (num(s.gate) || 50) + '건';
+      $('jb-ret-l').textContent = shortSide ? '숏 평균 · 비용 뒤' : '타점 평균 · 비용 뒤';
+      $('jb-ret').textContent = pc100(s.ret);
+      $('jb-base-l').textContent = shortSide ? '10일 그냥 숏' : '10일 그냥 보유';
+      $('jb-base').textContent = pc100(s.base);
+      $('jb-sp-box').hidden = num(s.sp) === null;
+      if (num(s.sp) !== null) { $('jb-sp').textContent = pc100(s.sp); $('jb-sp-box').title = '같은 타점 전량 판정 ' + pc100(s.spf) + ' · ' + (num(s.spn) || 0) + '건'; }
+      $('jb-now-box').hidden = num(s.now) === null;
+      if (num(s.now) !== null) { $('jb-now-l').textContent = shortSide ? '바로 숏 했으면' : '코인 바로 샀으면'; $('jb-now').textContent = pc100(s.now); }
+      var total = JB_ORDER.reduce(function (a, k) { return a + (k === 'P' ? 0 : (num(c[k]) || 0)); }, 0) || 1;
+      var bar = $('jb-bar'), aria = [], box = $('jb-counts');
+      bar.textContent = ''; box.textContent = '';
+      JB_ORDER.forEach(function (k) {
+        var v = num(c[k]) || 0;
+        if (k === 'P' && c.P === undefined) return;
+        if (v && k !== 'P') { var seg = el('span', 'jseg ' + JB[k][1]); seg.style.width = (v / total * 100).toFixed(1) + '%'; bar.appendChild(seg); }
+        aria.push(JB[k][0] + ' ' + v + '건');
+        var row = el('div', 'jcount' + (k === 'P' ? ' sub' : ''));
+        var lab = el('span', 'jl'); lab.appendChild(el('i', 'jdot ' + JB[k][1])); lab.appendChild(document.createTextNode(JB[k][0]));
+        row.appendChild(lab); row.appendChild(el('span', 'mono strong', String(v)));
+        box.appendChild(row);
+      });
+      bar.setAttribute('aria-label', (shortSide ? '숏' : '롱') + ' 판정별 건수: ' + aria.join(', '));
+      $('jb-mkt').hidden = shortSide;
+    }
+    function draw() {
       var box = $('jb-rows'); box.textContent = '';
-      var shown = rows.filter(function (r) { return Array.isArray(r) && (m === 'all' || r[2] === m); });
-      if (!shown.length) { box.appendChild(el('p', 'note', '이 시장 기록이 아직 없습니다')); return; }
+      var shown = rows.filter(function (r) { return Array.isArray(r) && (r[6] || 'L') === cur.d && (cur.m === 'all' || r[2] === cur.m); });
+      if (!shown.length) { box.appendChild(el('p', 'note', '이 조건의 기록이 아직 없습니다')); return; }
       shown.forEach(function (r) {
         var k = JB[r[3]] ? r[3] : 'O';
         var it = el('div', 'item jrow');
         it.appendChild(el('span', 'jt-at mono', str(r[0])));
         var tx = el('div', 'txt');
         tx.appendChild(el('span', 't', str(r[1])));
-        tx.appendChild(el('span', 's', MK[r[2]] || str(r[2])));
+        tx.appendChild(el('span', 's', (MK[r[2]] || str(r[2])) + (r[6] === 'S' ? ' · 숏' : '')));
         it.appendChild(tx);
-        var tag = el('span', 'jtag ' + JB[k][1], JB[k][0] + (r[5] ? ' · 모호' : ''));
-        it.appendChild(tag);
+        var tags = el('div', 'jtags');
+        tags.appendChild(el('span', 'jtag ' + JB[k][1], JB[k][0] + (r[5] ? ' · 모호' : '')));
+        if (SPN[r[7]]) tags.appendChild(el('span', 'jtag2', SPN[r[7]]));
+        it.appendChild(tags);
         var rv = num(r[4]);
         it.appendChild(el('span', 'jr mono', rv === null ? '' : (rv > 0 ? '+' : '') + (rv / 100).toFixed(2) + 'R'));
         box.appendChild(it);
       });
     }
-    draw('all');
-    Array.prototype.forEach.call(document.querySelectorAll('#jb-ctl button'), function (btn) {
-      btn.addEventListener('click', function () {
-        Array.prototype.forEach.call(document.querySelectorAll('#jb-ctl button'), function (o) { o.setAttribute('aria-pressed', o === btn ? 'true' : 'false'); });
-        draw(btn.getAttribute('data-m'));
+    function wire(sel, key) {
+      Array.prototype.forEach.call(document.querySelectorAll(sel + ' button'), function (btn) {
+        btn.addEventListener('click', function () {
+          Array.prototype.forEach.call(document.querySelectorAll(sel + ' button'), function (o) { o.setAttribute('aria-pressed', o === btn ? 'true' : 'false'); });
+          cur[key] = btn.getAttribute(key === 'd' ? 'data-d' : 'data-m');
+          if (key === 'd') cur.m = 'all';
+          head(); draw();
+        });
       });
-    });
+    }
+    wire('#jb-dir', 'd'); wire('#jb-mkt', 'm');
+    head(); draw();
   }
 
   // ── 내 계좌 곡선 ──
