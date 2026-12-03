@@ -81,6 +81,21 @@
         <div class="legend small" id="ac-legend"></div>
         <p class="note" id="ac-note">평가할 때마다(/app·/risk·매주 월요일 점검) 한 점씩 쌓고, 사고판 돈은 빼고 이어 붙인 수익(시간 가중) · 기록이 드물면 거칠게 나옴</p>
       </div>
+      <div class="card list" id="jb-card" hidden>
+        <div class="row base"><h2>참고 타점 판정 보드</h2><span class="mono small" id="jb-n">—</span></div>
+        <div class="jb-hero">
+          <div><span class="lbl2">타점 평균 · 비용 뒤</span><b class="mono" id="jb-ret">—</b></div>
+          <div><span class="lbl2">10일 그냥 보유</span><b class="mono" id="jb-base">—</b></div>
+          <div id="jb-now-box" hidden><span class="lbl2">코인 바로 샀으면</span><b class="mono" id="jb-now">—</b></div>
+        </div>
+        <div class="jb-bar" id="jb-bar" role="img" aria-label="판정별 건수"></div>
+        <div id="jb-counts"></div>
+        <div class="seg" id="jb-ctl">
+          <span class="grp"><button type="button" data-m="all" aria-pressed="true">전체</button><button type="button" data-m="CRYPTO" aria-pressed="false">코인</button><button type="button" data-m="KR" aria-pressed="false">국내</button><button type="button" data-m="US" aria-pressed="false">미국</button></span>
+        </div>
+        <div id="jb-rows"></div>
+        <p class="note">맨 위 숫자는 판정 전체 평균(못 산 것은 0)입니다. 승률 대신 평균 수익을 둡니다 — 손절은 전부 잃고 작은 익절도 '이김'으로 세면 승률이 높아도 손해일 수 있어서입니다. 판정: 진입 구간까지 기다려 사고, 손절·1차 목표·10일 중 먼저(같은 봉에 둘 다면 손절). 코인은 바이낸스 1분봉, 주식은 일봉. '진입 전 목표'는 구간에 오기 전 목표부터 닿아 못 산 것(수익 0). 비교 기준은 10일이 다 찬 판정만으로 계산합니다. 검증 전 기록이라 매수·매도 신호가 아닙니다.</p>
+      </div>
       <div class="card list">
         <h2>종이 펀드 A~D</h2>
         <div id="papers"></div>

@@ -109,6 +109,7 @@ a.item .go{color:#0F6E5A;font-size:18px;flex:none}
 
 /* 11-20 결재: 텔레그램 다크 테마(tg.js가 html.dark를 붙임) — 밤 색은 DESIGN.md night 계열, 글자 대비 4.5:1 이상 */
 html.dark body{background:#0B1220;color:#D6DEEA}
+html.dark .jcount .jl,html.dark .lbl2{color:#AEBBD0}
 html.dark .card,html.dark .tabs,html.dark .seg button,html.dark .layers button{background:#111A2B;border-color:#24406A}
 html.dark h2,html.dark .strong,html.dark .txt .t,html.dark .amt,html.dark .sl .name,html.dark .kv .v,html.dark .kv2 .v,html.dark .part{color:#F1F5FB}
 html.dark .small,html.dark .note,html.dark .txt .s,html.dark .when,html.dark .kv .k,html.dark .kv2 .k,html.dark .col .m,html.dark .tabs button,html.dark .seg button{color:#AEBBD0}
@@ -161,3 +162,21 @@ html.dark .kc-chart{color:#E6ECF5}html.dark .kc-r{border-top-color:#24406A}
 html.dark .kc-r .k,html.dark .kc-bs{color:#AEBBD0}html.dark .kc-r .v,html.dark .kc-bt,html.dark .kc-bv{color:#F1F5FB}
 html.dark .kc-r .v.up,html.dark .kc-b.k-z .kc-bt{color:#4FD1B5}html.dark .kc-r .v.dn,html.dark .kc-b.k-x .kc-bt,html.dark .kc-b.k-x .kc-bv{color:#FF8A94}
 html.dark .kc-r .v.mu,html.dark .kc-bw{color:#9CA3AF}html.dark .kc-b.k-x{background:#2A1620}html.dark .kc-stat{background:#17223A}
+
+/* 참고 타점 판정 보드 (12-03) — 색은 판정끼리 밝기로도 구분 */
+.jb-hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin:6px 0 10px}
+.jb-hero div{background:#F5F6F8;border-radius:6px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
+.jb-hero b{font-size:17px;color:#0B1F3A;white-space:nowrap}
+.lbl2{font-size:11px;color:#4B5563}
+.jb-bar{display:flex;height:10px;border-radius:999px;overflow:hidden;background:#E5E9EE;margin-bottom:6px}
+.jseg{display:block;height:10px}
+.jcount{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-top:1px solid #E5E9EE;font-size:13px}
+.jcount .jl{display:inline-flex;align-items:center;gap:8px;color:#374151}
+.jdot{width:10px;height:10px;border-radius:2px;display:inline-block}
+.jt{background:#0F8A74}.js{background:#C0392B}.jx{background:#7A8597}.jf{background:#D9A441}.jn{background:#C8CFD9}.jo{background:#2962FF}
+.jtag{font-size:11px;font-weight:700;border-radius:4px;padding:2px 6px;flex:none;color:#fff}
+.jtag.jn{color:#374151}.jtag.jf{color:#3A2A05}
+.jrow .jt-at{font-size:11px;color:#4B5563;flex:none;width:76px}
+.jrow .jr{font-size:12px;font-weight:600;color:#0B1F3A;flex:none;min-width:48px;text-align:right}
+html.dark .jb-hero div{background:#17233A}html.dark .jb-hero b,html.dark .jrow .jr{color:#FFFFFF}
+html.dark .jcount{border-top-color:#24406A}
