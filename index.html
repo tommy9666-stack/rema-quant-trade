@@ -347,7 +347,7 @@ details>summary{list-style:none}details>summary::-webkit-details-marker{display:
 <h4 style="margin: 0 0 8px; font-size: 14px; color: #0F6E5A">모으는 자료</h4>
 <ul style="margin: 0 0 18px; padding-left: 18px; font-size: 15px; color: #374151; display: grid; gap: 4px">
 <li>일봉 차트와 이동평균·VWAP, 지수 대비 상대강도</li>
-<li>변동성·최대 낙폭으로 정한 손절·목표 가격</li>
+<li>⚡ 단타 종목은 위험 관리선 예시(공식으로 정한 손절·목표 — 예측 아님), 🪜 장투 종목은 없음</li>
 <li>PER·PBR·ROE, 애널리스트 목표가</li>
 <li>다음 실적 발표일, 뉴스 감성, 최근 큰 매크로·국제정세 사건</li>
 <li>시장 분위기(지수·VIX·환율)와 내 보유 평단·투자 성향</li>
@@ -356,7 +356,7 @@ details>summary{list-style:none}details>summary::-webkit-details-marker{display:
 <ol style="margin: 0; padding-left: 20px; font-size: 15px; color: #374151; display: grid; gap: 4px">
 <li>가격 기준 시각과 차트 이미지</li>
 <li>결론: 신규 진입 · 보유 · 관망 · 매도 중 하나</li>
-<li>재무 평가, 차트·투심 해설, 손절·목표가</li>
+<li>재무 평가, 차트·투심 해설(⚡ 단타는 위험 관리선 예시도, 🪜 장투는 팔지 않으니 손절·목표 없이)</li>
 <li>성향에 맞춘 적정 수량</li>
 <li>없는 자료는 '자료 공백'으로 밝히고 확신도를 낮춤</li>
 <li>판단에 가장 영향을 준 지표 2개 쉬운 설명</li><li>이어서 국내외 경쟁사 비교 카드 한 장(시총·매출·이익, 달러 환산)</li>
@@ -378,9 +378,9 @@ details>summary{list-style:none}details>summary::-webkit-details-marker{display:
 </div>
 
 <h3 style="margin: 56px 0 8px; font-family: 'Noto Serif KR', serif; font-size: clamp(22px, 2.6vw, 28px)">분석 결과는 이렇게 읽습니다</h3>
-<p style="margin: 0 0 18px; font-size: 15px; color: #4B5563; max-width: 760px">아래는 설명을 위한 <b>예시 그림</b>입니다(실제 종목 아님). 봇은 지금 가격이 추세의 어디쯤인지, 산다면 어디서 틀렸다고 인정할지(손절), 어디까지 기대하는지(목표)를 한 장으로 보여줍니다.</p>
+<p style="margin: 0 0 18px; font-size: 15px; color: #4B5563; max-width: 760px">아래는 설명을 위한 <b>예시 그림</b>입니다(실제 종목 아님). 봇은 지금 가격이 추세의 어디쯤인지와, ⚡ 단타로 볼 때의 위험 관리선 예시(손절·목표 — 공식으로 정한 값이지 예측이 아님)를 한 장으로 보여줍니다. 🪜 장투로 둔 종목은 손절·목표 선 없이 기준가만 보여줍니다.</p>
 <figure style="margin: 0 0 8px; background: #FFFFFF; border: 1px solid #D9DEE5; border-radius: 8px; padding: 20px 20px 12px">
-<svg viewBox="0 0 760 260" width="100%" role="img" aria-label="예시 차트: 가격이 이동평균선 위에서 오르는 중, 진입가·손절가·목표가 가로선" style="display: block">
+<svg viewBox="0 0 760 260" width="100%" role="img" aria-label="예시 차트: 가격이 이동평균선 위에서 오르는 중, 기준가·손절 예시·목표 예시 가로선(단타 종목 기준)" style="display: block">
 <rect x="0" y="0" width="760" height="260" fill="#FFFFFF"></rect>
 <line x1="40" y1="{{exTargetY}}" x2="720" y2="{{exTargetY}}" stroke="#0F6E5A" stroke-width="1.5" stroke-dasharray="6 5"></line>
 <line x1="40" y1="{{exEntryY}}" x2="720" y2="{{exEntryY}}" stroke="#0B1F3A" stroke-width="1.5"></line>
@@ -389,15 +389,15 @@ details>summary{list-style:none}details>summary::-webkit-details-marker{display:
 <polyline points="{{exPrice}}" fill="none" stroke="#0B1F3A" stroke-width="2"></polyline>
 <circle cx="{{exLastX}}" cy="{{exLastY}}" r="5" fill="#0B1F3A"></circle>
 <text x="724" y="{{exTargetLabelY}}" font-size="13" font-weight="700" fill="#0F6E5A">목표</text>
-<text x="724" y="{{exEntryLabelY}}" font-size="13" font-weight="700" fill="#0B1F3A">진입</text>
+<text x="724" y="{{exEntryLabelY}}" font-size="13" font-weight="700" fill="#0B1F3A">기준</text>
 <text x="724" y="{{exStopLabelY}}" font-size="13" font-weight="700" fill="#C2410C">손절</text>
 <text x="46" y="22" font-size="12" fill="#8A6416">─ 이동평균선(추세)</text>
 <text x="190" y="22" font-size="12" fill="#0B1F3A">─ 가격</text>
 </svg>
 <figcaption style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 12px; font-size: 14px; color: #374151; padding-top: 10px">
-<div><b style="color: #0B1F3A">진입</b> — 지금 산다면 기준이 되는 가격</div>
-<div><b style="color: #C2410C">손절</b> — 여기까지 오면 판단이 틀린 것. 변동성에 맞춰 자동 계산</div>
-<div><b style="color: #0F6E5A">목표</b> — 손절폭의 몇 배를 기대하는지(손익비)</div>
+<div><b style="color: #0B1F3A">기준가</b> — 오늘 종가(지금 산다면 기준)</div>
+<div><b style="color: #C2410C">손절 예시</b> — 최근 10일 저점·변동폭(ATR)으로 정한 위험 관리선(⚡ 단타만)</div>
+<div><b style="color: #0F6E5A">목표 예시</b> — 손절폭의 2배(손익비 1:2, 예측 아님)</div>
 </figcaption>
 </figure>
 
@@ -1621,7 +1621,7 @@ class Component extends DCLogic {
       },
       onCmdAll: (e) => { this._cmdAll = !this._cmdAll; const box = e.target.closest('[data-cmdbox]'); if (box) this._cmdFilter(box); },
       cmdAllLabel: this._cmdAll ? '접기' : '명령어 ' + cmdAll.length + '개 모두 보기',
-      siteUpdated: '2026-12-06',
+      siteUpdated: '2026-12-07',
       isNarrow: narrow,
       teamMore: narrow && ex.team.length > 8, allTeam: this.state.allTeam ? 'true' : 'false',
       teamShown: (narrow && !this.state.allTeam) ? ex.team.slice(0, 8) : ex.team,
