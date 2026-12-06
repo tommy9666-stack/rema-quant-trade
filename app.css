@@ -185,3 +185,25 @@ html.dark .jcount{border-top-color:#24406A}
 .jtag.jp{color:#0B3A30}
 .jcount.sub{padding-left:14px;font-size:12px}
 html.dark .jtag2{color:#8FD3BF;border-color:#2F6E62}
+
+/* 버핏 점검 미니 앱 study.html (12-06) — 답을 쓴 질문만 숫자, 안 쓴 칸은 점선 */
+.bs-tabs{position:sticky;top:0;z-index:5;display:flex;background:#FFFFFF;border-bottom:1px solid #D9DEE5}
+.bs-tabs button{flex:1;appearance:none;background:none;border:0;border-bottom:3px solid transparent;font:inherit;font-size:14px;color:#4B5563;min-height:48px;cursor:pointer}
+.bs-tabs button[aria-current="page"]{color:#0B1F3A;font-weight:700;border-bottom-color:#0B1F3A}
+.bs-locked{border-style:dashed}
+.bs-ask{margin:0;font-size:14px;color:#0B1F3A}
+.bs-a,.bs-q{display:flex;flex-direction:column;gap:2px;font-size:13px;border-radius:6px;padding:8px 10px;overflow-wrap:anywhere}
+.bs-a{background:#F5F6F8}.bs-q{background:#E6F4F1;color:#0B3A30}
+.bs-who{font-size:11px;font-weight:600;color:#4B5563}
+.bs-pre{white-space:pre-line}
+.bs-link{display:flex;align-items:center;min-height:48px;font-size:14px;font-weight:600;color:#0F6E5A}
+.bs-chart svg{display:block;width:100%;height:auto}
+.bs-bar{fill:#C9D3E3}.bs-last{fill:#17345E}.bs-neg{fill:#C0392B}.bs-axis{stroke:#D9DEE5}.bs-t{font-size:10px;fill:#4B5563}
+.bs-prog{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+.bs-prog i{height:8px;border-radius:999px;background:#E5E9EE}.bs-prog i.on{background:#0F6E5A}
+html.dark .bs-tabs{background:#111A2B;border-color:#24406A}html.dark .bs-tabs button{color:#AEBBD0}
+html.dark .bs-tabs button[aria-current="page"]{color:#FFFFFF;border-bottom-color:#C9A55A}
+html.dark .bs-ask{color:#F1F5FB}html.dark .bs-a{background:#17223A}html.dark .bs-q{background:#0F2A25;color:#D6F0E8}
+html.dark .bs-who,html.dark .bs-t{color:#AEBBD0;fill:#AEBBD0}html.dark .bs-link{color:#4FD1B5}
+html.dark .bs-bar{fill:#3A5278}html.dark .bs-last{fill:#C8D2E1}html.dark .bs-neg{fill:#FF8A94}html.dark .bs-axis{stroke:#24406A}
+html.dark .bs-prog i{background:#24406A}html.dark .bs-prog i.on{background:#4FD1B5}

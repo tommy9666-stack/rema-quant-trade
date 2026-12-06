@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>버핏 점검 — Rema 미니 앱</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<!-- 버핏 점검 미니 앱(12-06) — 보기 전용. 내용은 봇이 만든 링크의 '#' 뒤에만 있고 서버로 가지 않는다(buffett_study.py).
+     답을 쓴 질문만 숫자가 있음(안 쓴 질문의 숫자는 링크에도 없음). 답은 봇 채팅에서 씀. 매수·매도 의견 없음. -->
+<div class="app">
+  <header class="head">
+    <div class="row">
+      <span class="mono dim" id="kicker">REMA QUANT TRADE · 버핏식 공부</span>
+      <span class="mono dim" id="asof">—</span>
+    </div>
+    <h1 id="title">버핏 점검</h1>
+    <p class="sub" id="outside" hidden>텔레그램 밖에서 열린 화면입니다 — 내용을 검증할 수 없습니다. 봇이 보낸 [📱] 버튼으로만 여세요</p>
+    <p class="sub" id="stale" hidden>이 화면은 오래됐습니다 — 텔레그램에서 /study 를 다시 눌러 주세요</p>
+  </header>
+
+  <nav class="bs-tabs" id="tabs" aria-label="화면 고르기" hidden>
+    <button type="button" id="tab-c">회사 점검</button>
+    <button type="button" id="tab-w">이번 주 공부</button>
+  </nav>
+
+  <main id="main">
+    <section id="view-c" hidden></section>
+    <section id="view-w" hidden></section>
+    <section id="view-empty" hidden>
+      <div class="card"><h2>표시할 자료가 없습니다</h2><p class="note">텔레그램 봇에서 /study 를 보내고 [📱 버핏 점검 열기] 버튼으로 여세요.</p></div>
+    </section>
+  </main>
+
+  <div class="kc-bar" id="bar" hidden>
+    <a class="kc-btn gold-btn" id="go" href="#">답 쓰기 (봇 채팅)</a>
+  </div>
+</div>
+<script src="tg.js"></script>
+<script src="study.js"></script>
+</body>
+</html>
