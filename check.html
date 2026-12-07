@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>매수 심사 — Rema 미니 앱</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<!-- 매수 심사 한 장(12-07 대표 결재) — 보기 전용. 숫자는 봇이 만든 링크의 '#' 뒤에만 있고 서버로 가지 않는다(check_sheet.py).
+     판정은 '내 원칙에 맞는가'만 — 오른다는 뜻이 아니고 매수·매도 권유가 아님. 수량·평단·금액은 링크에 없음. -->
+<div class="app">
+  <header class="head">
+    <div class="row">
+      <span class="mono dim">REMA QUANT TRADE · 매수 심사</span>
+      <span class="mono dim" id="asof">—</span>
+    </div>
+    <div class="row base">
+      <div class="kc-name"><h1 id="title">매수 심사</h1><span class="mono dim" id="tk">—</span></div>
+      <span class="ck-vd n" id="vd">—</span>
+    </div>
+    <p class="ck-why" id="why"></p>
+    <p class="sub" id="outside" hidden>텔레그램 밖에서 열린 화면입니다 — 숫자를 검증할 수 없습니다. 봇이 보낸 [📋] 버튼으로만 여세요</p>
+    <p class="sub" id="stale" hidden>이 화면은 오래됐습니다 — 텔레그램에서 /check 를 다시 보내 주세요</p>
+  </header>
+
+  <main id="main">
+    <section>
+      <div class="card" id="s-tbl">
+        <div class="row"><h2>① 내 원칙과 대조</h2><span class="kc-tag">결재된 한도</span></div>
+        <div class="ck-t" id="tbl"></div>
+        <p class="note" id="fit" hidden>맞는 수량은 봇 메시지의 '→ ○주 이하면 한도 안' 줄에 있습니다(수량은 이 화면에 싣지 않음)</p>
+        <p class="note" id="noaft" hidden>장투는 수량을 넣을 때만 산 뒤 비중을 계산합니다 — /check 종목 수량</p>
+        <p class="note">한 종목·주식 비중·1회 손실 = 내 투자 성향(/profile) · 같은 업종 = 정책서 · 손익비(목표÷손절폭)는 정책서에 기준 없음(참고)</p>
+      </div>
+      <div class="card" id="s-hab">
+        <div class="row"><h2>② 내 매매 습관</h2><span class="kc-tag rec">내 일지에서</span></div>
+        <div class="kc-rows" id="hab"></div>
+      </div>
+      <div class="card" id="s-fail">
+        <div class="row"><h2>③ 이 매매가 실패한다면</h2><span class="kc-tag">참고</span></div>
+        <ol class="ck-ol" id="fail"></ol>
+      </div>
+      <div class="card" id="s-q">
+        <div class="row"><h2>④ 누르기 전에</h2></div>
+        <div id="q"></div>
+      </div>
+      <p class="note kc-foot">원칙(내 성향 한도·정책서)에 맞는지만 봅니다. 오른다는 뜻이 아니고, 매수·매도 권유가 아닙니다. 주문은 직접 하세요.</p>
+    </section>
+    <section id="view-empty" hidden>
+      <div class="card"><h2>표시할 자료가 없습니다</h2><p class="note">텔레그램 봇에서 /check 종목 을 보내고, 아래 [📋 매수 심사 한 장] 버튼으로 여세요.</p></div>
+    </section>
+  </main>
+
+  <div class="kc-bar" id="bar" hidden>
+    <a class="kc-btn gold-btn" id="go-chart" href="#">📈 차트 보기 (봇에서)</a>
+  </div>
+</div>
+<script src="tg.js"></script>
+<script src="check.js"></script>
+</body>
+</html>

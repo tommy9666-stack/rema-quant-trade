@@ -207,3 +207,22 @@ html.dark .bs-ask{color:#F1F5FB}html.dark .bs-a{background:#17223A}html.dark .bs
 html.dark .bs-who,html.dark .bs-t{color:#AEBBD0;fill:#AEBBD0}html.dark .bs-link{color:#4FD1B5}
 html.dark .bs-bar{fill:#3A5278}html.dark .bs-last{fill:#C8D2E1}html.dark .bs-neg{fill:#FF8A94}html.dark .bs-axis{stroke:#24406A}
 html.dark .bs-prog i{background:#24406A}html.dark .bs-prog i.on{background:#4FD1B5}
+/* 매수 심사 한 장(check.html, 12-07) */
+.ck-vd{display:inline-flex;align-items:center;gap:6px;flex:none;font-size:14px;font-weight:700;border-radius:999px;padding:4px 12px;background:#E7F3EF;color:#0F6E5A}
+.ck-vd.c{background:#F6EFDF;color:#7A5A12}.ck-vd.f{background:#FBEDEA;color:#C0392B}.ck-vd.n{background:#EEF0F3;color:#4B5563}
+.ck-why{margin:0;font-size:14px;color:#FFFFFF}
+.ck-t{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr)) auto;font-size:13px}
+.ck-t span{padding:6px 0;border-top:1px solid #E5E9EE;color:#0B1F3A}
+.ck-t .h{border-top:0;color:#6B7280;font-size:12px}
+.ck-t .k{color:#4B5563}.ck-t .n{text-align:right;padding-left:6px}
+.ck-t .s{text-align:right;font-weight:600;padding-left:10px}.ck-t .s.ok{color:#0F6E5A}.ck-t .s.over{color:#C0392B}.ck-t .s.info{color:#6B7280;font-weight:400}
+.ck-hab{margin:0;font-size:13px;color:#374151;padding:8px 10px;border-radius:6px;background:#F7F8FA}
+.ck-hab.d{background:#FBEDEA;color:#8A2A1F}
+.ck-ol{margin:0;padding-left:20px;font-size:13px;color:#374151;display:flex;flex-direction:column;gap:4px}
+.ck-q{margin:0;font-size:14px;color:#0B1F3A;font-weight:600}
+html.dark .ck-vd{background:#0F2A25;color:#4FD1B5}html.dark .ck-vd.c{background:#2E2614;color:#E3C27A}
+html.dark .ck-vd.f{background:#2A1620;color:#FF8A94}html.dark .ck-vd.n{background:#17223A;color:#AEBBD0}
+html.dark .ck-t span{border-top-color:#24406A;color:#F1F5FB}html.dark .ck-t .k,html.dark .ck-t .h{color:#AEBBD0}
+html.dark .ck-t .s.ok{color:#4FD1B5}html.dark .ck-t .s.over{color:#FF8A94}html.dark .ck-t .s.info{color:#9CA3AF}
+html.dark .ck-hab{background:#17223A;color:#C8D2E1}html.dark .ck-hab.d{background:#2A1620;color:#FFC2C8}
+html.dark .ck-ol{color:#C8D2E1}html.dark .ck-q{color:#F1F5FB}
