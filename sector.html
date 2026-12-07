@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>업종 한 장 — Rema 미니 앱</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<!-- 업종 한 장(12-07 대표 결재) — 보기 전용. 숫자는 봇이 만든 링크의 '#' 뒤에만 있고 서버로 가지 않는다(sector_sheet.py).
+     업종별 사실 나열, 추천·순위·종합 점수 없음. 줄 순서는 업종 거래대금 크기. -->
+<div class="app">
+  <header class="head">
+    <div class="row">
+      <span class="mono dim">REMA QUANT TRADE · 업종 한 장</span>
+      <span class="mono dim" id="asof">—</span>
+    </div>
+    <div class="row base">
+      <div class="kc-name"><h1 id="title">업종 한 장</h1><span class="mono dim" id="sub">—</span></div>
+    </div>
+    <div class="sc-u" id="uni">
+      <div><span>3개월</span><b class="mono" id="u3">—</b></div>
+      <div><span>6개월</span><b class="mono" id="u6">—</b></div>
+      <div><span>200일선 위</span><b class="mono" id="ub">—</b></div>
+    </div>
+    <p class="sc-hv" id="hv" hidden></p>
+    <p class="sub" id="outside" hidden>텔레그램 밖에서 열린 화면입니다 — 숫자를 검증할 수 없습니다. 봇이 보낸 [📱] 버튼으로만 여세요</p>
+    <p class="sub" id="stale" hidden>이 화면은 오래됐습니다 — 텔레그램에서 /sector 를 다시 보내 주세요</p>
+  </header>
+
+  <main id="main">
+    <section>
+      <div class="card">
+        <div class="row"><h2>업종별 사실</h2><span class="kc-tag">참고</span></div>
+        <p class="note">3·6개월 = 종목군 평균 대비 %p · 200일선 위 = 그 업종 종목 중 200일 평균보다 위인 비율 · <span id="sd"></span></p>
+        <div id="rows"></div>
+      </div>
+      <p class="note kc-foot">줄 순서는 업종 거래대금 크기일 뿐 순위·추천이 아닙니다. 종합 점수 없음. 업종 모멘텀으로 바꿔 타기는 미국 시험에서 나스닥+200일선보다 낫지 않았습니다(접음). 매수·매도 권유가 아닙니다.</p>
+    </section>
+    <section id="view-empty" hidden>
+      <div class="card"><h2>표시할 자료가 없습니다</h2><p class="note">텔레그램 봇에서 /sector 를 보내고, [📱 업종 한 장] 버튼으로 여세요.</p></div>
+    </section>
+  </main>
+</div>
+<script src="tg.js"></script>
+<script src="sector.js"></script>
+</body>
+</html>
