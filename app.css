@@ -239,3 +239,41 @@ html.dark .ck-ol{color:#C8D2E1}html.dark .ck-q{color:#F1F5FB}
 .sc-c b{font-weight:600;color:#0B1F3A}.sc-c b.up{color:#0F6E5A}.sc-c b.dn{color:#C0392B}
 html.dark .sc-r{border-top-color:#24406A}html.dark .sc-h{color:#F1F5FB}html.dark .sc-c{color:#C8D2E1}
 html.dark .sc-c b{color:#F1F5FB}html.dark .sc-c b.up{color:#4FD1B5}html.dark .sc-c b.dn{color:#FF8A94}
+/* 오늘 한 장(today.html, 12-15) — 탭 없이 한 번에 읽는 화면. 순서: 할 일 → 내 돈 → 내 종목 → 시장 → 규칙 성적 */
+.td-head{padding:20px 20px 24px;gap:8px}
+.td-head h1{font-size:30px;line-height:1.3;margin:0}
+.td-sub{margin:0;font-size:15px;color:#C8D2E1}
+.td-stack{display:flex;flex-direction:column;gap:12px}.td-stack:empty{display:none}
+.td-todo{border-color:#C9A55A;padding:16px}
+.td-todo h2{font-size:18px;line-height:1.4}
+.td-p{margin:0;font-size:14px;color:#374151}
+.td-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:4px}
+.td-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.td-btn{min-height:48px;display:flex;align-items:center;justify-content:center;text-align:center;background:#FFFFFF;border:1px solid #D9DEE5;border-radius:8px;font-size:14px;font-weight:600;color:#0B1F3A;text-decoration:none;padding:0 6px}
+.td-btn.gold{background:#C9A55A;border-color:#C9A55A;color:#0B1F3A;font-size:15px;font-weight:700}
+.td-col{display:flex;flex-direction:column;gap:2px;min-width:0}
+.td-lbl,h2.td-lbl{font-size:13px;font-weight:600;color:#4B5563}
+.td-next{flex-direction:row;align-items:center;justify-content:space-between;padding:16px}
+.td-next .mono{flex:none;font-size:15px;color:#0B1F3A}.td-nt{font-size:17px;color:#0B1F3A}
+.td-mrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:4px 12px}
+.td-won{font-size:24px;line-height:1.3;color:#0B1F3A;font-weight:600}.td-pl{font-size:15px;color:#0B1F3A;font-weight:600}
+.td-bar{display:flex;gap:2px;height:12px;border-radius:4px;overflow:hidden;background:#E5E9EE}.td-bar i{display:block;height:12px}
+.td-leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:#374151}
+.td-leg>span{display:inline-flex;align-items:center;gap:6px}.td-leg i{width:10px;height:10px;border-radius:2px;flex:none}
+.td-c0{background:#0B1F3A}.td-c1{background:#0F8A74}.td-c2{background:#C9A55A}
+.td-sh{padding-bottom:8px;flex-wrap:wrap}
+.td-row{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 0;border-top:1px solid #E5E9EE;text-decoration:none;color:#374151}
+.td-name{flex:1;min-width:0;font-size:15px;font-weight:600;color:#0B1F3A;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.td-why{flex:none;font-size:13px;color:#4B5563}
+.td-st{flex:none;width:68px;text-align:center;font-size:13px;font-weight:600;border-radius:6px;padding:4px 0}
+.td-st.b{background:#E6F4F1;color:#0F6E5A}.td-st.c{background:#FDEEE3;color:#8A3B12}.td-st.x{background:#FBEDEA;color:#B42318}.td-st.w{background:#EEF0F3;color:#4B5563}
+.td-more{appearance:none;background:none;border:0;border-top:1px solid #E5E9EE;font:inherit;font-size:14px;font-weight:600;color:#0F6E5A;min-height:48px;cursor:pointer}
+.td-link{display:flex;align-items:center;min-height:48px;font-size:14px;font-weight:600;color:#0F6E5A}
+.td-cell{background:#F5F6F8;border-radius:6px;padding:8px 10px;display:flex;flex-direction:column}.td-cell b{font-size:16px;color:#0B1F3A}
+html.dark .td-todo{border-color:#C9A55A}html.dark .td-p,html.dark .td-leg{color:#C8D2E1}
+html.dark .td-btn{background:#111A2B;border-color:#24406A;color:#F1F5FB}html.dark .td-btn.gold{background:#C9A55A;border-color:#C9A55A;color:#0B1F3A}
+html.dark .td-lbl,html.dark h2.td-lbl,html.dark .td-why{color:#AEBBD0}
+html.dark .td-next .mono,html.dark .td-nt,html.dark .td-won,html.dark .td-pl,html.dark .td-name,html.dark .td-cell b{color:#F1F5FB}
+html.dark .td-row,html.dark .td-more{border-top-color:#24406A}html.dark .td-more,html.dark .td-link{color:#4FD1B5}
+html.dark .td-cell{background:#17223A}html.dark .td-bar{background:#24406A}html.dark .td-c0{background:#7FA3DB}html.dark .td-c1{background:#4FD1B5}
+html.dark .td-st.b{background:#0F2A25;color:#4FD1B5}html.dark .td-st.c{background:#2E2014;color:#F4A27A}html.dark .td-st.x{background:#2A1620;color:#FF8A94}html.dark .td-st.w{background:#17223A;color:#AEBBD0}

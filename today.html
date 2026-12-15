@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>오늘 한 장 — Rema 미니 앱</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<!-- 오늘 한 장(12-15 대표 결재) — 탭 없이 한 번에 읽는 화면. 숫자는 봇이 만든 링크의 '#' 뒤에만 있고 서버로 가지 않는다(today_page.py).
+     보기 전용: [샀어요]·[이번엔 안 살래요]는 봇 대화로 돌아가 봇이 한 번 더 묻는 링크일 뿐, 여기서 기록하거나 주문하지 않는다. -->
+<div class="app">
+  <header class="head td-head">
+    <span class="mono dim" id="asof">—</span>
+    <h1 id="title">오늘 한 장</h1>
+    <p class="td-sub" id="subt"></p>
+    <p class="sub" id="outside" hidden>텔레그램 밖에서 열린 화면입니다 — 숫자를 검증할 수 없습니다. 봇이 보낸 [📱] 버튼으로만 여세요</p>
+    <p class="sub" id="stale" hidden>이 화면은 오래됐습니다 — 텔레그램에서 /today 를 다시 보내 주세요</p>
+  </header>
+
+  <main id="main">
+    <section id="page">
+      <div id="cards" class="td-stack"></div>
+      <p class="note" id="more" hidden></p>
+      <div class="card td-next" id="next" hidden>
+        <div class="td-col"><span class="td-lbl">다음 할 일</span><b class="td-nt" id="nx-t"></b></div>
+        <b class="mono" id="nx-d"></b>
+      </div>
+
+      <div class="card" id="money" hidden>
+        <div class="td-mrow">
+          <div class="td-col"><h2 class="td-lbl">내 돈</h2><b class="mono td-won" id="won"></b></div>
+          <b class="mono td-pl" id="pl"></b>
+        </div>
+        <div class="td-bar" id="bar" role="img"></div>
+        <div class="td-leg" id="leg"></div>
+      </div>
+      <div class="card" id="nomoney" hidden>
+        <h2>내 돈</h2>
+        <p class="note">가진 종목을 등록하면 얼마인지, 어디에 얼마나 있는지 보입니다.</p>
+        <a class="td-link" id="go-hold" hidden>가진 종목 등록하기</a>
+      </div>
+
+      <div class="card list" id="stocks">
+        <div class="row base td-sh"><h2 id="st-h">내 종목</h2><span class="small" id="st-c"></span></div>
+        <div id="rows"></div>
+        <button type="button" class="td-more" id="all" hidden></button>
+        <p class="note" id="cut" hidden></p>
+      </div>
+
+      <div class="card" id="market" hidden>
+        <div class="row base"><h2 id="mk-h"></h2><span class="small">200일 평균과 비교</span></div>
+        <div class="td-grid" id="mk"></div>
+        <p class="td-p" id="mk-x"></p>
+      </div>
+
+      <div class="card" id="perf" hidden>
+        <h2 id="pf-h"></h2>
+        <p class="td-p" id="pf-x"></p>
+      </div>
+
+      <nav class="td-grid" id="nav" aria-label="더 보기" hidden>
+        <a class="td-btn" id="nv-div">배당</a>
+        <a class="td-btn" id="nv-app">자세한 성적</a>
+        <a class="td-btn" id="nv-month">이달의 플랜</a>
+      </nav>
+      <p class="note credit">투자 권유가 아닌 규칙 안내입니다. 주문은 직접 합니다.</p>
+    </section>
+
+    <section id="view-empty" hidden>
+      <div class="card"><h2>표시할 자료가 없습니다</h2><p class="note">텔레그램 봇에서 /today 를 보내 이 화면을 여세요. 이 페이지는 봇이 보낸 버튼으로만 숫자를 보여 줍니다.</p></div>
+    </section>
+  </main>
+</div>
+<script src="tg.js"></script>
+<script src="today.js"></script>
+</body>
+</html>
