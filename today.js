@@ -71,6 +71,7 @@
       var card = el('div', 'card td-todo');
       card.appendChild(el('h2', '', str(c.t, 80)));
       card.appendChild(el('p', 'td-p', str(c.x, 240)));
+      if (c.r) card.appendChild(el('p', 'td-meta', str(c.r, 120)));
       meta(card, c);
       var yes = botHref(str(c.y, 64)), no = botHref(str(c.n, 64));
       if (yes && no) {
