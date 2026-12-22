@@ -51,12 +51,27 @@
     return !!h;
   }
 
+  function meta(card, c) {
+    // 판단 카드 규격(12-22): 근거 등급 · 유효 · 다음 점검, 그리고 검증 수준 한 줄
+    if (!c.g) return;
+    card.appendChild(el('p', 'td-meta', str(c.g, 20) + ' · 유효 ' + str(c.u, 60) + ' · 다음 점검 ' + str(c.q, 40)));
+    if (c.v) card.appendChild(el('p', 'td-meta', str(c.v, 120)));
+  }
   function renderCards(o) {
+    list(o.hd, 2).forEach(function (c) {
+      if (!c || typeof c !== 'object') return;
+      var card = el('div', 'card td-todo td-hold');
+      card.appendChild(el('h2', '', str(c.t, 80)));
+      card.appendChild(el('p', 'td-p', str(c.x, 240)));
+      meta(card, c);
+      $('cards').appendChild(card);
+    });
     list(o.c, 3).forEach(function (c) {
       if (!c || typeof c !== 'object') return;
       var card = el('div', 'card td-todo');
       card.appendChild(el('h2', '', str(c.t, 80)));
       card.appendChild(el('p', 'td-p', str(c.x, 240)));
+      meta(card, c);
       var yes = botHref(str(c.y, 64)), no = botHref(str(c.n, 64));
       if (yes && no) {
         var sw = /^td_y_w_/.test(c.y), row = el('div', 'td-two');
