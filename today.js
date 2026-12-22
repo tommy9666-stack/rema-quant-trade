@@ -71,8 +71,9 @@
       var card = el('div', 'card td-todo');
       card.appendChild(el('h2', '', str(c.t, 80)));
       card.appendChild(el('p', 'td-p', str(c.x, 240)));
-      if (c.r) card.appendChild(el('p', 'td-meta', str(c.r, 120)));
+      if (c.r) card.appendChild(el('p', 'td-meta', str(c.r, 160)));
       meta(card, c);
+      if (c.w) card.appendChild(el('p', 'td-meta', str(c.w, 120)));
       var yes = botHref(str(c.y, 64)), no = botHref(str(c.n, 64));
       if (yes && no) {
         var sw = /^td_y_w_/.test(c.y), row = el('div', 'td-two');
@@ -136,6 +137,7 @@
     if (k && typeof k === 'object') {
       $('market').hidden = false;
       $('mk-h').textContent = str(k.h, 40); $('mk-x').textContent = str(k.x, 120);
+      list(k.e, 2).forEach(function (e) { $('market').appendChild(el('p', 'td-meta', '🗓 ' + str(e, 80) + ' (사실 — 영향 예측 아님)')); });
       list(k.r, 3).filter(Array.isArray).forEach(function (r) {
         var d = el('div', 'td-cell'); d.appendChild(el('span', 'small', str(r[0], 16))); d.appendChild(el('b', 'mono', str(r[1], 12))); $('mk').appendChild(d);
       });
