@@ -79,5 +79,29 @@
     if (inTelegram) post('web_app_setup_back_button', { is_visible: !!fn });
   }
 
-  window.RemaTG = { inTelegram: inTelegram, post: post, on: on, setBack: setBack, isDarkColor: isDarkColor, hashParam: hashParam };
+  // 12-28 Market Desk: 텔레그램 CloudStorage(사용자별 1,024항목·값 4,096자) — 공식 SDK와 같은 web_app_invoke_custom_method 메시지.
+  //   saveStorageValue · getStorageValues · deleteStorageValues · getStorageKeys. 텔레그램 밖이면 'outside'로 실패를 알림(쓰는 쪽이 기기 저장소로)
+  var reqN = 0, pending = {};
+  on('custom_method_invoked', function (d) {
+    var cb = d && pending[d.req_id];
+    if (!cb) return;
+    delete pending[d.req_id];
+    cb(d.error || null, d.result);
+  });
+  function invoke(method, params, cb) {
+    cb = cb || function () {};
+    if (!inTelegram) { cb('outside'); return; }
+    var id = 'rema' + (++reqN) + '_' + Date.now();
+    pending[id] = cb;
+    post('web_app_invoke_custom_method', { req_id: id, method: method, params: params || {} });
+    setTimeout(function () { if (pending[id]) { delete pending[id]; cb('timeout'); } }, 8000);
+  }
+  var cloud = {
+    set: function (key, value, cb) { invoke('saveStorageValue', { key: key, value: value }, cb); },
+    get: function (keys, cb) { invoke('getStorageValues', { keys: keys }, cb); },
+    remove: function (keys, cb) { invoke('deleteStorageValues', { keys: keys }, cb); },
+    keys: function (cb) { invoke('getStorageKeys', {}, cb); }
+  };
+
+  window.RemaTG = { inTelegram: inTelegram, post: post, on: on, setBack: setBack, isDarkColor: isDarkColor, hashParam: hashParam, cloud: cloud };
 })();

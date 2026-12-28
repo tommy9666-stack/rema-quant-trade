@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://fapi.binance.com https://api.exchange.coinbase.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Rema Market Desk</title>
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="desk.css">
+</head>
+<body>
+<!-- REMA Market Desk 최소판(12-28 대표 결재 P8-2, 설계 확정판 V3 04).
+     공개 시장 자료만: 이 브라우저가 하이퍼리퀴드(먼저)·바이낸스 선물(대신) 공개 시세에 직접 연결. 개인 자료·P9 결과·링크 '#' 숫자 없음.
+     연결 허용 주소는 위 CSP connect-src 3곳뿐. 차트 라이브러리는 같은 사이트 vendor/(KLineChart 10.1.1, Apache-2.0, 해시 고정).
+     그린 선은 텔레그램 CloudStorage(사용자별, 텔레그램 밖이면 이 기기)에만. 매매 신호·주문 기능 없음. -->
+<div class="app desk">
+  <header class="head">
+    <div class="row">
+      <span class="mono dim">REMA MARKET DESK</span>
+      <span class="mono dim" id="status">불러오는 중…</span>
+    </div>
+    <div class="row base"><h1 id="title">BTC</h1><span class="big mono" id="px"></span></div>
+    <div class="row base"><span class="dim" id="src"></span><span class="mono chg" id="chg"></span></div>
+  </header>
+  <main>
+    <section>
+      <div class="card">
+        <div class="layers" id="syms" role="group" aria-label="종목">
+          <button type="button" data-s="BTC">BTC</button><button type="button" data-s="ETH">ETH</button>
+          <button type="button" data-s="SOL">SOL</button><button type="button" data-s="XRP">XRP</button>
+          <button type="button" data-s="ZEC">ZEC</button>
+        </div>
+        <div class="layers" id="tfs" role="group" aria-label="봉">
+          <button type="button" data-t="1m">1분</button><button type="button" data-t="3m">3분</button>
+          <button type="button" data-t="5m">5분</button><button type="button" data-t="15m">15분</button>
+          <button type="button" data-t="1h">1시간</button><button type="button" data-t="4h">4시간</button>
+          <button type="button" data-t="1d">일</button>
+        </div>
+        <div class="kc" id="chart"></div>
+        <p class="note" id="pd"></p>
+        <div class="layers" id="inds" role="group" aria-label="지표">
+          <button type="button" data-i="ema">EMA 20·50</button><button type="button" data-i="boll">볼린저 20·2</button>
+          <button type="button" data-i="rsi">RSI 14</button><button type="button" data-i="macd">MACD 12·26·9</button>
+          <button type="button" data-i="atr">ATR 14</button>
+        </div>
+        <div class="layers draw" id="draw" role="group" aria-label="내 선 그리기">
+          <button type="button" data-d="segment">추세선</button><button type="button" data-d="horizontalStraightLine">수평선</button>
+          <button type="button" data-d="fibonacciLine">피보나치</button><button type="button" data-d="undo">되돌리기</button>
+          <button type="button" data-d="clear">모두 지우기</button><button type="button" data-d="png">그림 저장</button>
+        </div>
+        <p class="note" id="draw-hint">선을 고르고 차트를 누르세요 · 그린 선은 텔레그램 내 계정(밖에서 열면 이 기기)에만 저장 · 종목마다 따로</p>
+      </div>
+      <div class="card" id="flow-card">
+        <h2>장중 수급 <span class="small" id="flow-at"></span></h2>
+        <div class="kv2" id="flow"></div>
+        <p class="note">브라우저가 공개 시세에서 30초마다 받음 · 저장하지 않음 · 매수·매도 신호 아님. 펀딩 연환산은 단순 곱(복리 아님). 코인베이스 프리미엄 = 코인베이스 달러가 ÷ 바이낸스 지수가(USDT) − 1, 달러·USDT 차이는 빼지 않은 근사</p>
+      </div>
+      <div class="card" id="shot-card" hidden>
+        <h2>그림 <span class="small">길게 눌러 저장(컴퓨터는 아래 링크)</span></h2>
+        <img id="shot" alt="차트 그림">
+        <p class="note"><a id="shot-link" download="rema-desk.png" href="#">PNG 내려받기</a> · <button type="button" id="shot-close">닫기</button></p>
+      </div>
+      <p class="note">공개 시세를 보여 주는 화면입니다 — 매수·매도 권유나 신호가 아닙니다. 전일 고저는 UTC 0시 기준.</p>
+      <p class="note credit">차트: KLineChart(Copyright (c) 2019 lihu, Apache-2.0) · 시세: Hyperliquid·Binance·Coinbase 공개 API</p>
+    </section>
+  </main>
+</div>
+<script src="tg.js"></script>
+<script src="vendor/klinecharts-10.1.1.min.js"></script>
+<script src="desk_ind.js"></script>
+<script src="desk.js"></script>
+</body>
+</html>
